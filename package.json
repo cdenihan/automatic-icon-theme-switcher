@@ -1,0 +1,80 @@
+{
+  "name": "automatic-icon-theme-switcher",
+  "displayName": "Automatic Icon Theme Switcher",
+  "description": "Automatically switches file icon themes when VS Code changes between light and dark color themes.",
+  "version": "1.0.0",
+  "publisher": "cdenihan",
+  "author": {
+    "name": "Connor Denihan",
+    "email": "188690869+cdenihan@users.noreply.github.com",
+    "url": "https://github.com/cdenihan"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#171b4b",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "homepage": "https://github.com/cdenihan/automatic-icon-theme-switcher#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cdenihan/automatic-icon-theme-switcher.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cdenihan/automatic-icon-theme-switcher/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=22"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "icons",
+    "theme",
+    "automatic",
+    "light mode",
+    "dark mode"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Automatic Icon Theme Switcher",
+      "properties": {
+        "automaticIconThemeSwitcher.lightIconTheme": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "File icon theme ID to use with light and high-contrast light color themes. Leave empty to make no change."
+        },
+        "automaticIconThemeSwitcher.darkIconTheme": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "File icon theme ID to use with dark and high-contrast dark color themes. Leave empty to make no change."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "prepackage": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\"",
+    "package": "vsce package --out dist/automatic-icon-theme-switcher.vsix",
+    "check": "npm test && npm run package",
+    "publish:marketplace": "vsce publish",
+    "vscode:prepublish": "npm test"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
+  }
+}

@@ -1,0 +1,9 @@
+.github/**
+.vscode/**
+.gitignore
+test/**
+assets/icon-source.png
+node_modules/**
+dist/**
+*.vsix
+*.log

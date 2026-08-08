@@ -1,0 +1,7 @@
+node_modules/
+dist/
+outputs/
+work/
+*.vsix
+.DS_Store
+*.log
